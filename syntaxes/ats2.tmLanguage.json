@@ -1,0 +1,192 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ATS2",
+  "scopeName": "source.ats2",
+  "fileTypes": ["dats", "sats", "hats"],
+  "patterns": [
+    { "include": "#comment-block" },
+    { "include": "#comment-line" },
+    { "include": "#comment-rest" },
+    { "include": "#c-block" },
+    { "include": "#preprocessor" },
+    { "include": "#special-keyword" },
+    { "include": "#metric" },
+    { "include": "#string" },
+    { "include": "#char" },
+    { "include": "#number" },
+    { "include": "#keyword" },
+    { "include": "#type-keyword" },
+    { "include": "#decl-name" },
+    { "include": "#impl-name" },
+    { "include": "#constant" },
+    { "include": "#effect-annotation" },
+    { "include": "#operator" },
+    { "include": "#identifier" }
+  ],
+  "repository": {
+    "comment-block": {
+      "name": "comment.block.ats2",
+      "begin": "\\(\\*",
+      "end": "\\*\\)",
+      "patterns": [
+        { "include": "#comment-block" }
+      ]
+    },
+    "comment-line": {
+      "name": "comment.line.double-slash.ats2",
+      "match": "//.*$"
+    },
+    "comment-rest": {
+      "name": "comment.line.rest-of-file.ats2",
+      "begin": "////",
+      "end": "(?!.*)\\Z"
+    },
+    "c-block": {
+      "name": "meta.embedded.block.c.ats2",
+      "begin": "(%\\{[\\^\\$#]?)",
+      "end": "(%\\})",
+      "beginCaptures": {
+        "1": { "name": "punctuation.section.embedded.begin.ats2" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.section.embedded.end.ats2" }
+      },
+      "contentName": "source.c.embedded.ats2"
+    },
+    "preprocessor": {
+      "name": "meta.preprocessor.ats2",
+      "match": "^\\s*(#(?:assert|define|undef|error|print|include|staload|dynload|require|if|ifdef|ifndef|elif|elifdef|elifndef|else|endif|then))\\b",
+      "captures": {
+        "1": { "name": "keyword.control.preprocessor.ats2" }
+      }
+    },
+    "special-keyword": {
+      "name": "keyword.other.special.ats2",
+      "match": "\\$(?:arrpsz|arrptrsize|delay|ldelay|effmask(?:_ntm|_exn|_ref|_wrt|_all)?|extern|extkind|extype(?:_struct)?|extval|lst(?:_t|_vt)?|list(?:_t|_vt)?|rec(?:_t|_vt)?|record(?:_t|_vt)?|tup(?:_t|_vt)?|tuple(?:_t|_vt)?|raise|showtype|myfilename|mylocation|myfunction|vcopyenv_v|vcopyenv_vt|d2ctype|tempenver|solver_assert|solver_assert_bool|UN|UNSAFE|UN_\\w+)\\b"
+    },
+    "metric": {
+      "name": "constant.other.metric.ats2",
+      "match": "\\.<[^>]*>\\."
+    },
+    "string": {
+      "name": "string.quoted.double.ats2",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.ats2",
+          "match": "\\\\(?:[nrt\"\\\\0abfv']|x[0-9A-Fa-f]{2}|[0-7]{1,3})"
+        }
+      ]
+    },
+    "char": {
+      "name": "string.quoted.single.ats2",
+      "match": "'(?:\\\\(?:[nrt'\\\\0abfv\"()]|x[0-9A-Fa-f]{2}|[0-7]{1,3})|[^'\\\\])'"
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.ats2",
+          "match": "\\b0[xX][0-9A-Fa-f]+(?:[uUlL]|[fF])?\\b"
+        },
+        {
+          "name": "constant.numeric.float.ats2",
+          "match": "\\b\\d+\\.\\d+(?:[eE][+-]?\\d+)?[fFlL]?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.ats2",
+          "match": "\\b\\d+(?:[uUlL]|LL|ll|ULL|ull)?\\b"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.ats2",
+          "match": "\\b(?:if|sif|then|else|case|scase|begin|end|while|for|do|try|with|when|where|break|continue|in|of|as|and)(?:\\+|\\*|-)?\\b"
+        },
+        {
+          "name": "keyword.declaration.ats2",
+          "match": "\\b(?:fun|fn|fnx|prfn|prfun|praxi|castfn|val|prval|var|prvar|rec|lam|llam|fix|let|local|macdef|macrodef|sortdef|sexpdef|stadef|stacst|stavar|sta|typedef|propdef|viewdef|vtypedef|viewtypedef|withtype|withprop|withview|withvtype|withviewtype|implement|implmnt|primplement|primplmnt|assume|absimpl|reassume|absreimpl|staload|dynload|classdec|overload|symelim|symintr|nonfix|prefix|postfix|infix|infixl|infixr|exception|extern|extype|extval)\\b"
+        },
+        {
+          "name": "keyword.other.datatype.ats2",
+          "match": "\\b(?:datatype|dataprop|dataview|datavtype|dataviewtype|datasort)\\b"
+        }
+      ]
+    },
+    "type-keyword": {
+      "name": "storage.type.ats2",
+      "match": "\\b(?:type|t0ype|vtype|vt0ype|viewtype|viewt0ype|prop|view|abstype|abst0ype|abstbox|abstflt|abstflat|absvtbox|absvtflt|absvtflat|absvtype|absvt0ype|absviewtype|absviewt0ype|absprop|absview|tkind|tflt|bool|int|uint|char|double|float|void|string|strptr|ptr|ref|List0|list0|list|List|Option|Opt|size_t|ssize_t)\\b"
+    },
+    "decl-name": {
+      "match": "\\b(fun|fn|fnx|val|var|implement|implmnt|datatype|datavtype|dataprop|typedef|vtypedef|viewtypedef|stadef|sortdef|sexpdef|macdef|assume|absimpl)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "keyword.declaration.ats2" },
+        "2": { "name": "entity.name.function.ats2" }
+      }
+    },
+    "impl-name": {
+      "match": "\\bimplement\\s*\\{[^}]*\\}\\s*([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": { "name": "entity.name.function.ats2" }
+      }
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.ats2",
+          "match": "\\b(?:true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.ats2",
+          "match": "\\b(?:NULL|the_null_ptr)\\b"
+        }
+      ]
+    },
+    "effect-annotation": {
+      "name": "storage.modifier.effect.ats2",
+      "match": "-<[^>]*>"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.ats2",
+          "match": ":=|<-"
+        },
+        {
+          "name": "keyword.operator.arrow.ats2",
+          "match": "=>|->|=<|=/=>"
+        },
+        {
+          "name": "keyword.operator.comparison.ats2",
+          "match": "==|!=|<=|>=|<>"
+        },
+        {
+          "name": "keyword.operator.arithmetic.ats2",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.logical.ats2",
+          "match": "\\b(?:andalso|orelse|not)\\b|\\|\\||&&|!"
+        },
+        {
+          "name": "keyword.operator.other.ats2",
+          "match": "[=<>~^&|?:@]"
+        }
+      ]
+    },
+    "identifier": {
+      "patterns": [
+        {
+          "name": "entity.name.type.ats2",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        },
+        {
+          "name": "variable.other.ats2",
+          "match": "\\b[a-z_][A-Za-z0-9_]*[!?']?(?![A-Za-z0-9_])"
+        }
+      ]
+    }
+  }
+}

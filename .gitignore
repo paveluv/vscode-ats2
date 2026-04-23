@@ -1,0 +1,12 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# VS Code extension packaging output
+*.vsix
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode-test/
